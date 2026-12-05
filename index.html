@@ -122,13 +122,34 @@ body {
   font-size: 15px;
   line-height: 1.5;
   color: #000;
-  margin: 0 0 13px;
+  margin: 0 0 10px;
 
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 5;
   overflow: hidden;
   overflow-wrap: anywhere;
+}
+
+.review-text.expanded {
+  display: block;
+  overflow: visible;
+}
+
+.read-more-button {
+  display: none;
+  padding: 0;
+  margin: 0 0 12px;
+  border: none;
+  background: transparent;
+  color: #8436FD;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.read-more-button:hover {
+  text-decoration: underline;
 }
 
 .review-name {
