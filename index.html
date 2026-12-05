@@ -93,8 +93,8 @@ body {
   gap: 14px;
   width: 100%;
   text-align: left;
+  align-items: start;
 }
-
 .review-card {
   padding: 20px 18px;
   border: 1px solid rgba(132, 54, 253, 0.14);
@@ -123,6 +123,12 @@ body {
   line-height: 1.5;
   color: #000;
   margin: 0 0 13px;
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .review-name {
