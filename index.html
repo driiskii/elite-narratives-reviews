@@ -653,37 +653,56 @@ body {
         }
 
 
-        reviewCard.innerHTML = `
+       const starsDiv = document.createElement("div");
+starsDiv.className = "review-stars";
+starsDiv.textContent =
+  "★".repeat(Number(review.rating)) +
+  "☆".repeat(5 - Number(review.rating));
 
-          <div class="review-stars">
+const reviewText = document.createElement("p");
+reviewText.className = "review-text";
+reviewText.textContent = `"${review.review || ""}"`;
 
-            ${"★".repeat(
-              Number(review.rating)
-            )}
+const reviewerName = document.createElement("p");
+reviewerName.className = "review-name";
+reviewerName.textContent = `— ${review.name}`;
 
-            ${"☆".repeat(
-              5 - Number(review.rating)
-            )}
+const reviewDate = document.createElement("p");
+reviewDate.className = "review-date";
+reviewDate.textContent = formattedDate;
 
-          </div>
+const readMore = document.createElement("button");
+readMore.className = "read-more-button";
+readMore.textContent = "Read More";
+readMore.type = "button";
+readMore.setAttribute("aria-expanded", "false");
 
+readMore.addEventListener("click", function() {
+  const expanded = reviewText.classList.toggle("expanded");
 
-          <p class="review-text">
-            "${review.review}"
-          </p>
+  readMore.textContent = expanded
+    ? "Show Less"
+    : "Read More";
 
+  readMore.setAttribute(
+    "aria-expanded",
+    String(expanded)
+  );
+});
 
-          <p class="review-name">
-            — ${review.name}
-          </p>
+reviewCard.appendChild(starsDiv);
+reviewCard.appendChild(reviewText);
+reviewCard.appendChild(readMore);
+reviewCard.appendChild(reviewerName);
+reviewCard.appendChild(reviewDate);
 
+reviewsList.appendChild(reviewCard);
 
-          <p class="review-date">
-            ${formattedDate}
-          </p>
-
-        `;
-
+requestAnimationFrame(() => {
+  if (reviewText.scrollHeight > reviewText.clientHeight + 2) {
+    readMore.style.display = "inline-block";
+  }
+});
 
         reviewsList.appendChild(
           reviewCard
