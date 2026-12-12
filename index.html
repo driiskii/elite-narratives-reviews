@@ -498,10 +498,11 @@ function displayReviews(data) {
 
   reviewsList.innerHTML = "";
 
-  reviews.forEach(review => {
-    const reviewCard = document.createElement("div");
-    reviewCard.className = "review-card";
+   const reviewsToDisplay = window.matchMedia("(max-width: 700px)").matches
+  ? reviews.slice(-3).reverse()
+  : reviews;
 
+reviewsToDisplay.forEach(review => {
     let formattedDate = "";
 
     if (review.timestamp) {
