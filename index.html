@@ -387,7 +387,7 @@ body {
   .review-popup {
     padding: 24px 20px;
   }
-    /* MOBILE POPUP POSITION FIX */
+
   .review-popup-overlay {
     align-items: flex-start;
     padding: 20px 12px;
@@ -498,11 +498,20 @@ function displayReviews(data) {
 
   reviewsList.innerHTML = "";
 
-   const reviewsToDisplay = window.matchMedia("(max-width: 700px)").matches
-  ? reviews.slice(-3).reverse()
-  : reviews;
+  // Mobile: show the three newest reviews.
+  // Desktop: show every review.
+  const isMobile = window.matchMedia("(max-width: 700px)").matches;
 
-reviewsToDisplay.forEach(review => {
+  const reviewsToDisplay = isMobile
+    ? reviews.slice(-3).reverse()
+    : reviews;
+
+  reviewsToDisplay.forEach(review => {
+
+    // Create the review card before adding its contents.
+    const reviewCard = document.createElement("div");
+    reviewCard.className = "review-card";
+
     let formattedDate = "";
 
     if (review.timestamp) {
@@ -601,6 +610,7 @@ reviewsToDisplay.forEach(review => {
 
     reviewsList.appendChild(reviewCard);
 
+    // Show Read More only when the review exceeds five lines.
     requestAnimationFrame(() => {
       if (reviewText.scrollHeight > reviewText.clientHeight + 2) {
         readMore.style.display = "inline-block";
