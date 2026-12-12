@@ -348,9 +348,18 @@ body {
     font-size: 12px;
   }
 
+  /* SCROLLABLE MOBILE REVIEW WINDOW */
+
   #reviews-list {
     grid-template-columns: 1fr;
     gap: 14px;
+    max-height: 500px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 4px 6px 12px 2px;
+    align-content: start;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
   }
 
   .review-card {
@@ -498,17 +507,13 @@ function displayReviews(data) {
 
   reviewsList.innerHTML = "";
 
-  // Mobile: show the three newest reviews.
-  // Desktop: show every review.
-  const isMobile = window.matchMedia("(max-width: 700px)").matches;
+  // Display ALL reviews on both desktop and mobile.
+  // The mobile CSS controls the height and scrolling.
 
-  const reviewsToDisplay = isMobile
-    ? reviews.slice(-3).reverse()
-    : reviews;
+  reviews.forEach(review => {
 
-  reviewsToDisplay.forEach(review => {
+    // CREATE REVIEW CARD
 
-    // Create the review card before adding its contents.
     const reviewCard = document.createElement("div");
     reviewCard.className = "review-card";
 
@@ -611,6 +616,7 @@ function displayReviews(data) {
     reviewsList.appendChild(reviewCard);
 
     // Show Read More only when the review exceeds five lines.
+
     requestAnimationFrame(() => {
       if (reviewText.scrollHeight > reviewText.clientHeight + 2) {
         readMore.style.display = "inline-block";
